@@ -157,7 +157,6 @@ const whatsappLink = computed(() => {
 <style scoped>
 .hero-wrap {
   background: var(--gradient-dark); min-height: 85vh;
-  margin-top: -88px; padding-top: 88px;
   display: flex; align-items: center;
   position: relative; overflow: hidden;
   margin-top: 0;

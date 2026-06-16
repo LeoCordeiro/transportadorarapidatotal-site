@@ -1,8 +1,8 @@
 <template>
-  <v-app>
+  <v-app style="background: var(--gradient-dark)">
     <ScrollProgressBar />
     <TTHeader />
-    <v-main>
+    <v-main style="background: transparent">
       <router-view />
     </v-main>
     <TTFooter />
