@@ -1,5 +1,5 @@
 <template>
-  <v-app-bar height="88" flat elevation="0" class="trt-header">
+  <v-app-bar height="88" flat elevation="0" :class="['trt-header', { 'with-bg': showBg }]">
     <v-container class="d-flex align-center" style="max-width:1280px; position:relative">
 
       <v-btn icon class="mr-2 d-md-none" @click="drawer = !drawer" variant="text" color="white">
@@ -45,12 +45,23 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { useRoute } from 'vue-router'
+
 const drawer = ref(false)
+const route = useRoute()
+const scrolled = ref(false)
+
+function onScroll() { scrolled.value = window.scrollY > 40 }
+onMounted(() => window.addEventListener('scroll', onScroll, { passive: true }))
+onUnmounted(() => window.removeEventListener('scroll', onScroll))
+
+const showBg = computed(() => scrolled.value || route.path !== '/')
 </script>
 
 <style scoped>
-.trt-header { background: var(--gradient-dark); }
+.trt-header { background: transparent; transition: background 0.35s ease; }
+.trt-header.with-bg { background: var(--gradient-dark); }
 .logo-main { height: 76px; width: auto; display: block; }
 
 .nav-center { position:absolute; left:50%; transform:translateX(-50%); gap:4px; }
