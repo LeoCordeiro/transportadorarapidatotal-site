@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 654 382">
+  <text x="327" y="118" text-anchor="middle" font-family="'Barlow Condensed', Arial, sans-serif" font-weight="700" font-size="44" letter-spacing="9" fill="#FFFFFF">TRANSPORTADORA</text>
+  <text x="327" y="200" text-anchor="middle" font-family="'Barlow Condensed', Arial, sans-serif" font-weight="900" font-size="80" letter-spacing="3" fill="#0EA271">RAPIDA TOTAL</text>
+  <line x1="36" y1="240" x2="288" y2="240" stroke="#0EA271" stroke-width="2"/>
+  <path d="M327 220 L344 240 L327 260 L310 240 Z" fill="#0EA271"/>
+  <line x1="366" y1="240" x2="618" y2="240" stroke="#0EA271" stroke-width="2"/>
+  <text x="327" y="290" text-anchor="middle" font-family="'Inter', Arial, sans-serif" font-weight="500" font-size="26" letter-spacing="5" fill="#CBD5E1">AGENCIAMENTO DE FRETES</text>
+</svg>

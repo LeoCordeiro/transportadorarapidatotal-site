@@ -1,0 +1,100 @@
+/* ============================================================
+   Transportadora Rápida Total — paleta de cores e animações
+   ============================================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --c-blue-dark: #0A1F44;
+  --c-blue-medium: #1A4080;
+  --c-green: #0EA271;
+  --c-green-dark: #065F46;
+  --c-white: #FFFFFF;
+  --c-gray-light: #F4F7FB;
+  --c-gray-text: #4B5563;
+  --c-border: #E2E8F0;
+  --c-badge-bg: #E8F5F0;
+  --c-badge-text: #065F46;
+
+  --gradient-dark: linear-gradient(135deg, var(--c-blue-dark) 0%, var(--c-blue-medium) 100%);
+  --gradient-green: linear-gradient(90deg, var(--c-green), var(--c-green-dark));
+}
+
+/* ------------------------------------------------------------
+   Barra de progresso de scroll
+   ------------------------------------------------------------ */
+#scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--gradient-green);
+  z-index: 9999;
+  transition: width 0.12s ease-out;
+}
+
+/* ------------------------------------------------------------
+   Fade-in com slide para cima (Intersection Observer)
+   ------------------------------------------------------------ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(.21,.6,.35,1), transform 0.7s cubic-bezier(.21,.6,.35,1);
+  will-change: opacity, transform;
+}
+.fade-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ------------------------------------------------------------
+   Hover de cards: elevação + leve escala
+   ------------------------------------------------------------ */
+.hover-lift {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 16px 40px rgba(10,31,68,0.12);
+}
+
+/* ------------------------------------------------------------
+   Botões com efeito de pulso suave
+   ------------------------------------------------------------ */
+@keyframes btn-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(14,162,113,0.45); }
+  50% { box-shadow: 0 0 0 10px rgba(14,162,113,0); }
+}
+.btn-pulse {
+  animation: btn-pulse 2.6s ease-in-out infinite;
+}
+.btn-pulse:hover {
+  animation-play-state: paused;
+}
+
+/* ------------------------------------------------------------
+   Carrossel automático (marquee)
+   ------------------------------------------------------------ */
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ------------------------------------------------------------
+   Badges / destaques
+   ------------------------------------------------------------ */
+.badge-highlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--c-badge-bg);
+  color: var(--c-badge-text);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 100px;
+  letter-spacing: 0.02em;
+}
